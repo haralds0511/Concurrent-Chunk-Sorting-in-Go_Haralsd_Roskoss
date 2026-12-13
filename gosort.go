@@ -1,5 +1,6 @@
 // Haralds Roskoss
 // Resources used: Gemini - conversation link: https://gemini.google.com/app/fabe0ebf7649c27c; Tour of Go (https://go.dev/tour); lab description
+
 package main
 
 import (
@@ -9,14 +10,13 @@ import (
 	"sync"
 )
 
+
 const (
-	StudentName    = "YourName"
-	StudentSurname = "YourSurname"
-	StudentID      = "YourStudentID"
+	StudentName    = "Haralds"
+	StudentSurname = "Roskoss"
+	StudentID      = "251RDC034"
 )
 
-
-//
 //	I used its integer-only approach to ceil(sqrt(n)) so no floating point is involved.
 func ChunkCount(n int) int {
 	r := 0
@@ -28,7 +28,6 @@ func ChunkCount(n int) int {
 	}
 	return r
 }
-
 
 func SplitChunks(nums []int, k int) [][]int {
 	if k < 1 {
@@ -51,8 +50,6 @@ func SplitChunks(nums []int, k int) [][]int {
 	return chunks
 }
 
-// MergeTwo merges two sorted slices into one new sorted slice.
-
 func MergeTwo(a, b []int) []int {
 	result := make([]int, 0, len(a)+len(b))
 	i, j := 0, 0
@@ -69,7 +66,6 @@ func MergeTwo(a, b []int) []int {
 	result = append(result, b[j:]...)
 	return result
 }
-
 
 func MergeAll(chunks [][]int) []int {
 	if len(chunks) == 0 {
@@ -96,8 +92,7 @@ func MergeAll(chunks [][]int) []int {
 	return level[0]
 }
 
-
-
+// SortChunks calls sortFn on every chunk, each in its own goroutine,
 func SortChunks(chunks [][]int, sortFn func([]int)) {
 	var wg sync.WaitGroup
 	for _, chunk := range chunks {
@@ -110,7 +105,7 @@ func SortChunks(chunks [][]int, sortFn func([]int)) {
 	wg.Wait()
 }
 
-
+// ConcurrentSort returns a new sorted slice with the numbers from nums,
 func ConcurrentSort(nums []int) []int {
 	cp := make([]int, len(nums))
 	copy(cp, nums)
@@ -120,7 +115,7 @@ func ConcurrentSort(nums []int) []int {
 	return MergeAll(chunks)
 }
 
-
+// ParseNumbers reads one integer per line from text. Blank lines are
 func ParseNumbers(text string) ([]int, error) {
 	result := make([]int, 0)
 	lines := strings.Split(text, "\n")
