@@ -1,5 +1,5 @@
-// Name Surname StudentID
-// Resources used: Claude (Anthropic AI) - conversation link: <PASTE LINK HERE>; Tour of Go (https://go.dev/tour); lab description
+// Haralds Roskoss
+// Resources used: Gemini - conversation link: https://gemini.google.com/app/fabe0ebf7649c27c; Tour of Go (https://go.dev/tour); lab description
 package main
 
 import (
@@ -15,9 +15,7 @@ const (
 	StudentID      = "YourStudentID"
 )
 
-// ChunkCount returns ceil(sqrt(n)), but never fewer than 4.
-// Claude (AI): prompt "write appropriate code for this instructions, follow closely and dont hallucinate"
-// Link: <PASTE LINK HERE>
+
 //
 //	I used its integer-only approach to ceil(sqrt(n)) so no floating point is involved.
 func ChunkCount(n int) int {
@@ -31,9 +29,7 @@ func ChunkCount(n int) int {
 	return r
 }
 
-// SplitChunks splits nums into exactly k chunks, keeping the original order.
-// Sizes differ by at most 1 and the larger chunks come first.
-// The chunks are sub-slices of nums (they share its memory).
+
 func SplitChunks(nums []int, k int) [][]int {
 	if k < 1 {
 		return nil
@@ -56,7 +52,7 @@ func SplitChunks(nums []int, k int) [][]int {
 }
 
 // MergeTwo merges two sorted slices into one new sorted slice.
-// a and b are not changed.
+
 func MergeTwo(a, b []int) []int {
 	result := make([]int, 0, len(a)+len(b))
 	i, j := 0, 0
@@ -74,8 +70,7 @@ func MergeTwo(a, b []int) []int {
 	return result
 }
 
-// MergeAll merges any number of sorted chunks into one new sorted slice.
-// It merges neighbouring pairs round by round using MergeTwo.
+
 func MergeAll(chunks [][]int) []int {
 	if len(chunks) == 0 {
 		return []int{}
@@ -101,12 +96,8 @@ func MergeAll(chunks [][]int) []int {
 	return level[0]
 }
 
-// SortChunks calls sortFn(chunk) for every chunk, each in its own goroutine,
-// and returns only after all goroutines have finished.
-// AI (Claude): prompt "write appropriate code for this instructions, follow closely and dont hallucinate"
-// Link: <PASTE LINK HERE>
-//
-//	I used the sync.WaitGroup pattern described in section 6 of the lab text.
+
+
 func SortChunks(chunks [][]int, sortFn func([]int)) {
 	var wg sync.WaitGroup
 	for _, chunk := range chunks {
@@ -119,9 +110,8 @@ func SortChunks(chunks [][]int, sortFn func([]int)) {
 	wg.Wait()
 }
 
-// ConcurrentSort sorts nums using chunks sorted in parallel. nums is not changed.
+
 func ConcurrentSort(nums []int) []int {
-	// Copy first: chunks are sub-slices, and sorting them would sort nums too.
 	cp := make([]int, len(nums))
 	copy(cp, nums)
 
@@ -130,9 +120,7 @@ func ConcurrentSort(nums []int) []int {
 	return MergeAll(chunks)
 }
 
-// ParseNumbers reads one integer per line from text.
-// Blank lines are skipped. On the first invalid line it returns an error
-// containing "line N", where N counts from 1 and includes blank lines.
+
 func ParseNumbers(text string) ([]int, error) {
 	result := make([]int, 0)
 	lines := strings.Split(text, "\n")
