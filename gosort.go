@@ -1,4 +1,4 @@
-// Haralds Roskoss
+// Haralds Roskoss 251RDC034
 // Resources used: Gemini - conversation link: https://gemini.google.com/app/fabe0ebf7649c27c; Tour of Go (https://go.dev/tour); lab description
 
 package main
